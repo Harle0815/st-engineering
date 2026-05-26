@@ -1,9 +1,17 @@
 <?php
 /**
- * Interactive Leistungen (Services) Section
+ * Interactive Leistungen / Services Section
  *
- * Registers the [ste_leistungen] shortcode for use in Elementor's Shortcode widget.
- * Renders an interactive locomotive graphic with 8 service hotspots and a detail panel.
+ * Registers two shortcodes that render the same interactive locomotive widget:
+ *   [ste_leistungen] – German content (original)
+ *   [ste_services]   – English content
+ *
+ * Both shortcodes share the same CSS, JS, icons and locomotive background asset.
+ * Per-language content is defined in clearly separated functions:
+ *   ste_leistungen_get_services()         – German service data
+ *   ste_leistungen_get_canonical_references() / _get_reference_icon_map() – German ref keys
+ *   ste_services_get_services()           – English service data
+ *   ste_services_get_canonical_references() / _get_reference_icon_map()   – English ref keys
  *
  * @package Elementra-Child
  */
@@ -12,8 +20,12 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+/* ==========================================================================
+   GERMAN DATA – [ste_leistungen]
+   ========================================================================== */
+
 /**
- * Service data for the 8 Leistungen.
+ * Service data for the 8 Leistungen (German).
  *
  * Each entry: id, title, description, tools (optional), references (optional),
  * icon (per-service SVG file name in /assets), hotspot_x/hotspot_y
@@ -125,15 +137,15 @@ function ste_leistungen_get_services() {
 }
 
 /**
- * Reference name → icon file map (rolling stock icons).
+ * Reference name → icon file map (rolling stock icons, German keys).
  */
 function ste_leistungen_get_reference_icon_map() {
 	return array(
-		'Lok' => 'Fahrzeuge-1--Lokomotive.svg',
-		'HRV'      => 'Fahrzeuge-2--Doppelstock.svg',
-		'HGV'                  => 'Fahrzeuge-3--Highspeed.svg',
-		'LRV'    => 'Fahrzeuge-4--LRV.svg',
-		'Einzelkomponenten'         => '6-5--SpezifikationenKomponenten.svg',
+		'Lok'               => 'Fahrzeuge-1--Lokomotive.svg',
+		'HRV'               => 'Fahrzeuge-2--Doppelstock.svg',
+		'HGV'               => 'Fahrzeuge-3--Highspeed.svg',
+		'LRV'               => 'Fahrzeuge-4--LRV.svg',
+		'Einzelkomponenten' => '6-5--SpezifikationenKomponenten.svg',
 	);
 }
 
@@ -151,17 +163,151 @@ function ste_leistungen_get_canonical_references() {
 	);
 }
 
+/* ==========================================================================
+   ENGLISH DATA – [ste_services]
+   ========================================================================== */
+
+/**
+ * Service data for the 8 services (English translation of the Leistungen).
+ *
+ * Same structure as ste_leistungen_get_services(). Icons, hotspot coordinates
+ * and the locomotive asset are shared with the German version.
+ */
+function ste_services_get_services() {
+	return array(
+		array(
+			'id'          => 'requirements-management',
+			'title'       => 'Requirements Management',
+			'title_plain' => 'Requirements Management',
+			'description' => 'We capture, structure and prioritise technical and functional requirements – the foundation for successful development projects.',
+			'tools'       => array( 'IBM® Engineering Requirements Management DOORS', 'Jama Software', 'Redmine' ),
+			'references'  => array( 'Loco', 'LRV' ),
+			'icon'        => '1-1--Anforderungsmanagement.svg',
+			'hotspot_x'   => 18.8058,
+			'hotspot_y'   => 8.5051,
+		),
+		array(
+			'id'          => 'vehicle-concepts',
+			'title'       => 'Vehicle Concept Development',
+			'title_plain' => 'Vehicle Concept Development',
+			'description' => 'We develop innovative vehicle concepts based on customer requirements with a focus on functionality, safety and integration – from initial idea to implementation.',
+			'tools'       => array(),
+			'references'  => array(),
+			'icon'        => '2-4--Fahrzeugkonzepte.svg',
+			'hotspot_x'   => 44.1647,
+			'hotspot_y'   => 17.0493,
+		),
+		array(
+			'id'          => 'risk-analysis',
+			'title'       => 'Risk Analysis',
+			'title_plain' => 'Risk Analysis',
+			'description' => 'We carry out thorough risk analyses to identify and evaluate potential risks early on – whether based on MIL-STD, SIRF or another method – structured, traceable and cleanly documented.',
+			'tools'       => array(),
+			'references'  => array( 'HRV', 'LRV' ),
+			'icon'        => '3-7--Risikoanalyse.svg',
+			'hotspot_x'   => 65.3817,
+			'hotspot_y'   => 37.1107,
+		),
+		array(
+			'id'          => 'system-concepts',
+			'title'       => "System Concepts & \u{2011}Integration",
+			'title_plain' => "System Concepts & \u{2011}Integration",
+			'description' => 'We derive holistic system concepts from the vehicle concept, with a particular focus on the functional integration of supplier components into the overall vehicle.',
+			'tools'       => array(),
+			'references'  => array( 'Loco', 'HRV', 'LRV' ),
+			'icon'        => '4-2--Schnittstellenanalyse.svg',
+			'hotspot_x'   => 82.7387,
+			'hotspot_y'   => 63.0648,
+		),
+		array(
+			'id'          => 'interface-specification',
+			'title'       => 'Interface Analysis & Specification',
+			'title_plain' => 'Interface Analysis & Specification',
+			'description' => 'We create requirement specifications for components, electrical wiring and software functions so that engineering stays clear and project risks can be minimised.',
+			'tools'       => array( 'IBM® Engineering Requirements Management DOORS', 'Jama Software', 'Redmine' ),
+			'references'  => array( 'Loco', 'HGV' ),
+			'icon'        => '6-7--SpezifikationenKomponenten.svg',
+			'hotspot_x'   => 86.7100,
+			'hotspot_y'   => 91.7873,
+		),
+		array(
+			'id'          => 'schematic-design',
+			'title'       => 'Schematic Design & Cable Harness Design',
+			'title_plain' => 'Schematic Design & Cable Harness Design',
+			'description' => 'We translate electrical wiring requirements into professional schematics with Zuken E3 or Engineering Base – including cable harness and control cabinet planning – and derive the documentation required for production.',
+			'tools'       => array( 'ZUKEN E3 (Schematic, Formboard, Panel)', 'AUCOTEC Engineering Base' ),
+			'references'  => array( 'HRV', 'LRV', 'Single Components' ),
+			'icon'        => '7-2--Schaltplanerstellung.svg',
+			'hotspot_x'   => 62.0573,
+			'hotspot_y'   => 91.7873,
+		),
+		array(
+			'id'          => 'safety-case-csm',
+			'title'       => 'Safety Case according to CSM',
+			'title_plain' => 'Safety Case according to CSM',
+			'description' => 'We document in line with the CSM Regulation so that the result is a coherent safety case covering all safety-relevant requirements – the foundation of confidence in product safety.',
+			'tools'       => array( 'Office', 'Isograph Reliability Workbench' ),
+			'references'  => array( 'HRV', 'LRV' ),
+			'icon'        => '8-3--SicherheitsnachweisCSM.svg',
+			'hotspot_x'   => 37.6556,
+			'hotspot_y'   => 91.7873,
+		),
+		array(
+			'id'          => 'change-management',
+			'title'       => 'Change Management & Build Support',
+			'title_plain' => 'Change Management & Build Support',
+			'description' => 'We support the production phase as the engineering point of contact and provide efficient assistance with defect and change management – for a smooth transition from planning to reality.',
+			'tools'       => array(),
+			'references'  => array( 'HRV' ),
+			'icon'        => '9-5--Änderungsmanagement.svg',
+			'hotspot_x'   => 12.0456,
+			'hotspot_y'   => 91.7873,
+		),
+	);
+}
+
+/**
+ * Reference name → icon file map (English keys).
+ */
+function ste_services_get_reference_icon_map() {
+	return array(
+		'Loco'              => 'Fahrzeuge-1--Lokomotive.svg',
+		'HRV'               => 'Fahrzeuge-2--Doppelstock.svg',
+		'HGV'               => 'Fahrzeuge-3--Highspeed.svg',
+		'LRV'               => 'Fahrzeuge-4--LRV.svg',
+		'Single Components' => '6-5--SpezifikationenKomponenten.svg',
+	);
+}
+
+/**
+ * Canonical 4 reference vehicles for the English version.
+ */
+function ste_services_get_canonical_references() {
+	return array(
+		'Loco',
+		'HRV',
+		'LRV',
+		'HGV',
+	);
+}
+
+/* ==========================================================================
+   SHARED HELPERS, ASSET REGISTRATION, RENDER
+   ========================================================================== */
+
 /**
  * Build the canonical 4 references for a given service, each with name,
  * icon URL and an active flag (true if the service's data lists it).
+ *
+ * @param array $service_refs       Reference names listed for the active service.
+ * @param array $canonical          Ordered list of canonical reference names.
+ * @param array $reference_icon_map Map of reference name → icon filename.
  */
-function ste_leistungen_build_canonical_refs_for( $service_refs ) {
-	$canonical = ste_leistungen_get_canonical_references();
-	$icons     = ste_leistungen_get_reference_icon_map();
+function ste_leistungen_build_canonical_refs( $service_refs, $canonical, $reference_icon_map ) {
 	$service_refs = is_array( $service_refs ) ? $service_refs : array();
 	$out = array();
 	foreach ( $canonical as $name ) {
-		$icon_file = isset( $icons[ $name ] ) ? $icons[ $name ] : '';
+		$icon_file = isset( $reference_icon_map[ $name ] ) ? $reference_icon_map[ $name ] : '';
 		$out[] = array(
 			'name'   => $name,
 			'icon'   => ste_leistungen_resolve_icon_url( $icon_file ),
@@ -169,6 +315,18 @@ function ste_leistungen_build_canonical_refs_for( $service_refs ) {
 		);
 	}
 	return $out;
+}
+
+/**
+ * Back-compat wrapper that uses the German canonical/icon-map sets.
+ * Kept in case any external code calls it.
+ */
+function ste_leistungen_build_canonical_refs_for( $service_refs ) {
+	return ste_leistungen_build_canonical_refs(
+		$service_refs,
+		ste_leistungen_get_canonical_references(),
+		ste_leistungen_get_reference_icon_map()
+	);
 }
 
 /**
@@ -194,7 +352,7 @@ function ste_leistungen_resolve_icon_url( $filename ) {
  */
 function ste_leistungen_register_assets() {
 	$base_url = get_stylesheet_directory_uri() . '/includes/leistungen';
-	$version  = '1.22.1';
+	$version  = '1.23.0';
 
 	wp_register_style(
 		'ste-leistungen',
@@ -222,38 +380,72 @@ function ste_leistungen_register_assets() {
 add_action( 'wp_enqueue_scripts', 'ste_leistungen_register_assets', 1600 );
 
 /**
- * Shortcode render callback for [ste_leistungen].
+ * Shared render: emits the interactive locomotive widget for a given
+ * services dataset and language-specific labels/references.
+ *
+ * @param array $services Service entries (same shape as ste_leistungen_get_services()).
+ * @param array $config   {
+ *     @type array $labels             ['tools' => string, 'refs' => string]
+ *     @type array $canonical_refs     Ordered list of canonical reference names.
+ *     @type array $reference_icon_map Map of reference name → icon filename.
+ * }
  */
-function ste_leistungen_render( $atts ) {
-	// Enqueue assets
+function ste_leistungen_render_widget( $services, $config ) {
+	static $instance = 0;
+	$instance++;
+
 	wp_enqueue_style( 'ste-leistungen' );
 	wp_enqueue_style( 'ste-leistungen-responsive' );
 	wp_enqueue_script( 'ste-leistungen' );
 
-	$services = ste_leistungen_get_services();
+	$labels         = isset( $config['labels'] ) ? $config['labels'] : array();
+	$label_tools    = isset( $labels['tools'] ) ? $labels['tools'] : 'Tools';
+	$label_refs     = isset( $labels['refs'] ) ? $labels['refs'] : 'Referenzen';
+	$canonical_refs = isset( $config['canonical_refs'] ) ? $config['canonical_refs'] : array();
+	$ref_icon_map   = isset( $config['reference_icon_map'] ) ? $config['reference_icon_map'] : array();
 
-	// Resolve per-service icon URL and the canonical 4 references (with active flag)
-	$services_for_js = array_map( function( $s ) {
+	// Per-service data for JS (resolved icon URLs + canonical reference set with active flag).
+	$services_for_js = array_map( function( $s ) use ( $canonical_refs, $ref_icon_map ) {
 		return array(
 			'id'          => $s['id'],
 			'title'       => $s['title_plain'],
 			'description' => $s['description'],
 			'tools'       => $s['tools'],
 			'icon'        => ste_leistungen_resolve_icon_url( $s['icon'] ),
-			'references'  => ste_leistungen_build_canonical_refs_for( $s['references'] ),
+			'references'  => ste_leistungen_build_canonical_refs( $s['references'], $canonical_refs, $ref_icon_map ),
 		);
 	}, $services );
 
-	// Pass data to JS
-	wp_localize_script( 'ste-leistungen', 'steLeistungenData', array(
+	$container_id = 'ste-leistungen-' . $instance;
+	$payload      = array(
 		'services' => $services_for_js,
-	) );
+		'labels'   => array(
+			'tools' => $label_tools,
+			'refs'  => $label_refs,
+		),
+	);
+
+	// Back-compat: keep the legacy global so any 3rd-party hook that still
+	// reads it gets the first instance's data.
+	if ( 1 === $instance ) {
+		wp_localize_script( 'ste-leistungen', 'steLeistungenData', $payload );
+	}
 
 	$loco_url = get_stylesheet_directory_uri() . '/includes/leistungen/assets/Zugspitze_hb_p_ss_b2.svg';
 
+	$initial_canonical_refs = ste_leistungen_build_canonical_refs(
+		$services[0]['references'],
+		$canonical_refs,
+		$ref_icon_map
+	);
+
 	ob_start();
 	?>
-	<div class="ste-leistungen" id="ste-leistungen">
+	<div class="ste-leistungen" id="<?php echo esc_attr( $container_id ); ?>">
+
+		<script type="application/json" class="ste-leistungen__data"><?php
+			echo wp_json_encode( $payload, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT );
+		?></script>
 
 		<!-- Left column: service list only -->
 		<div class="ste-leistungen__sidebar">
@@ -280,7 +472,6 @@ function ste_leistungen_render( $atts ) {
 				if ( empty( $services[0]['tools'] ) ) {
 					$detail_classes[] = 'no-tools';
 				}
-				$initial_canonical_refs = ste_leistungen_build_canonical_refs_for( $services[0]['references'] );
 			?>
 			<div class="<?php echo esc_attr( implode( ' ', $detail_classes ) ); ?>" aria-live="polite">
 				<div class="ste-leistungen__detail-main">
@@ -291,12 +482,12 @@ function ste_leistungen_render( $atts ) {
 				</div>
 				<?php if ( ! empty( $services[0]['tools'] ) ) : ?>
 					<div class="ste-leistungen__detail-tools">
-						<strong>Tools</strong>
+						<strong><?php echo esc_html( $label_tools ); ?></strong>
 						<span><?php echo esc_html( implode( ', ', $services[0]['tools'] ) ); ?></span>
 					</div>
 				<?php endif; ?>
 				<div class="ste-leistungen__detail-refs">
-					<span class="ste-leistungen__detail-refs-label">Referenzen</span>
+					<span class="ste-leistungen__detail-refs-label"><?php echo esc_html( $label_refs ); ?></span>
 					<?php foreach ( $initial_canonical_refs as $ref ) : ?>
 						<span class="ste-leistungen__ref <?php echo $ref['active'] ? 'is-active' : 'is-inactive'; ?>">
 							<span class="ste-leistungen__ref-icon-wrap">
@@ -343,4 +534,33 @@ function ste_leistungen_render( $atts ) {
 	<?php
 	return ob_get_clean();
 }
+
+/**
+ * Shortcode render callback for [ste_leistungen] (German).
+ */
+function ste_leistungen_render( $atts ) {
+	return ste_leistungen_render_widget(
+		ste_leistungen_get_services(),
+		array(
+			'labels'             => array( 'tools' => 'Tools', 'refs' => 'Referenzen' ),
+			'canonical_refs'     => ste_leistungen_get_canonical_references(),
+			'reference_icon_map' => ste_leistungen_get_reference_icon_map(),
+		)
+	);
+}
 add_shortcode( 'ste_leistungen', 'ste_leistungen_render' );
+
+/**
+ * Shortcode render callback for [ste_services] (English).
+ */
+function ste_services_render( $atts ) {
+	return ste_leistungen_render_widget(
+		ste_services_get_services(),
+		array(
+			'labels'             => array( 'tools' => 'Tools', 'refs' => 'References' ),
+			'canonical_refs'     => ste_services_get_canonical_references(),
+			'reference_icon_map' => ste_services_get_reference_icon_map(),
+		)
+	);
+}
+add_shortcode( 'ste_services', 'ste_services_render' );
