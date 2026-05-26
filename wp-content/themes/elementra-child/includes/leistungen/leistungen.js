@@ -1,5 +1,14 @@
 /**
- * STE Leistungen – Interactive Services Section
+ * STE Leistungen / Services – Interactive Section
+ *
+ * Powers both shortcodes:
+ *   [ste_leistungen] – German
+ *   [ste_services]   – English
+ *
+ * Per-instance data (services + labels) is read from a
+ * <script type="application/json" class="ste-leistungen__data"> tag inside
+ * each container, so multiple instances on the same page stay independent.
+ * Falls back to window.steLeistungenData if the inline JSON is missing.
  *
  * Interaction model:
  *   - Hover on menu item or hotspot icon → immediately previews that service
@@ -10,12 +19,28 @@
 (function ($) {
 	'use strict';
 
+	function readInstanceData($container) {
+		var $json = $container.find('> .ste-leistungen__data').first();
+		if ($json.length) {
+			try {
+				return JSON.parse($json.text());
+			} catch (e) {
+				// Fall through to global fallback.
+			}
+		}
+		return window.steLeistungenData || {};
+	}
+
 	function initLeistungen($container) {
 		if (!$container.length || $container.data('ste-init')) return;
 		$container.data('ste-init', true);
 
-		var data      = window.steLeistungenData || {};
+		var data      = readInstanceData($container);
 		var services  = data.services || [];
+		var labels    = data.labels || {};
+		var labelTools = labels.tools || 'Tools';
+		var labelRefs  = labels.refs  || 'Referenzen';
+
 		var $items    = $container.find('.ste-leistungen__item');
 		var $hotspots = $container.find('.ste-leistungen__hotspot');
 		var $detail   = $container.find('.ste-leistungen__detail');
@@ -52,7 +77,7 @@
 
 			if (hasTools) {
 				html += '<div class="ste-leistungen__detail-tools">';
-				html += '<strong>Tools</strong>';
+				html += '<strong>' + escHtml(labelTools) + '</strong>';
 				html += '<span>' + escHtml(s.tools.join(', ')) + '</span>';
 				html += '</div>';
 			}
@@ -61,7 +86,7 @@
 			// active service's reference list.
 			var refs = s.references || [];
 			html += '<div class="ste-leistungen__detail-refs">';
-			html += '<span class="ste-leistungen__detail-refs-label">Referenzen</span>';
+			html += '<span class="ste-leistungen__detail-refs-label">' + escHtml(labelRefs) + '</span>';
 			for (var i = 0; i < refs.length; i++) {
 				var ref = refs[i];
 				var refClass = ref.active ? 'is-active' : 'is-inactive';
@@ -136,10 +161,9 @@
 	});
 
 	$(document).on('action.init_hidden_elements', function (e, container) {
-		var $el = $(container).find('.ste-leistungen');
-		if ($el.length) {
-			initLeistungen($el);
-		}
+		$(container).find('.ste-leistungen').each(function () {
+			initLeistungen($(this));
+		});
 	});
 
 })(jQuery);
